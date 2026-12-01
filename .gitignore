@@ -1,0 +1,10 @@
+.env
+.env.*
+.DS_Store
+Thumbs.db
+node_modules/
+target/
+__pycache__/
+*.tmp
+*.bak
+.pe-agents-ibm/

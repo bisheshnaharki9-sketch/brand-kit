@@ -1,0 +1,29 @@
+:root {
+  /* Onion Mesh — Obsidian & Cobalt Shield (WCAG 2.1 AA/AAA) */
+  --bg-root: #0A0E14;
+  --bg-sidebar: #111720;
+  --bg-surface: #151C26;
+  --bg-elevated: #1C2533;
+  --bg-bubble-out: #19375E;
+  --bg-bubble-out-meta: #C8DEFF;
+  --bg-bubble-in: #151C26;
+  --accent: #5899FF;
+  --btn-primary: #1D63DC;
+  --btn-primary-hover: #174FB3;
+  --lock-green: #34D399;
+  --gold: #F59E0B;
+  --danger: #C92A2A;
+  --burn-orange: #F97316;
+  --text-main: #F4F7FB;
+  --text-muted: #94A3B8;
+  --divider: #1A2230;
+  --border: #243042;
+
+  /* Official SVG Icon Gradients */
+  --icon-badge-stop-0: #9333EA;
+  --icon-badge-stop-55: #581C87;
+  --icon-badge-stop-100: #2E1065;
+  --icon-mark-stop-0: #A855F7;
+  --icon-mark-stop-55: #7C3AED;
+  --icon-mark-stop-100: #4F46E5;
+}

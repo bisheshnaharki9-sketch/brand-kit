@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="c2-grad" x1="44" y1="24" x2="212" y2="222" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="55%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <mask id="c2-mask">
+      <rect width="256" height="256" fill="white"/>
+      <path d="M128 64C135 98 184 108 184 146C184 172 160 190 128 190C96 190 72 172 72 146C72 108 121 98 128 64Z" stroke="black" stroke-width="12" fill="none"/>
+      <path d="M128 96C132 118 160 124 160 147C160 163 146 174 128 174C110 174 96 163 96 147C96 124 124 118 128 96Z" fill="black"/>
+      <circle cx="110" cy="147" r="5.2" fill="white"/>
+      <circle cx="128" cy="147" r="5.2" fill="white"/>
+      <circle cx="146" cy="147" r="5.2" fill="white"/>
+    </mask>
+  </defs>
+  <path d="M128 24C138 74 212 88 212 146C212 188 176 216 128 216C112 216 98 213 88 208Q66 222 48 222Q62 206 65 188C51 176 44 162 44 146C44 88 118 74 128 24Z" fill="url(#c2-grad)" mask="url(#c2-mask)"/>
+</svg>

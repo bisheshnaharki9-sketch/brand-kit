@@ -1,0 +1,48 @@
+{
+  "brand": "OnionTalk",
+  "design_system": "Onion Mesh (Obsidian & Cobalt Shield — WCAG 2.1 AA/AAA)",
+  "version": "1.8.2",
+  "core_tokens": {
+    "bg_root": { "hex": "#0A0E14", "kotlin": "TelegramBg", "contrast_vs_text_main": "18.0:1 (AAA)", "role": "Primary workspace & vault root background (Obsidian Slate)" },
+    "bg_sidebar": { "hex": "#111720", "kotlin": "TelegramSurface", "role": "TopAppBar, BottomNav, Sidebar & modal surfaces" },
+    "bg_surface": { "hex": "#151C26", "kotlin": "TelegramBubbleIn / TelegramInputBar", "role": "Incoming message bubbles, cards & input bar" },
+    "bg_elevated": { "hex": "#1C2533", "kotlin": "ElevatedCard", "role": "Hover states, dropdown menus & elevated panels" },
+    "bg_bubble_out": { "hex": "#19375E", "kotlin": "TelegramBubbleOut", "contrast_vs_text_main": "12.0:1 (AAA)", "role": "Outgoing E2EE message bubble (Deep Cobalt)" },
+    "bg_bubble_out_meta": { "hex": "#C8DEFF", "kotlin": "TelegramBubbleOutMeta", "contrast_vs_bubble_out": "8.77:1 (AAA)", "role": "Timestamps & delivery ticks inside outgoing bubbles" },
+    "accent": { "hex": "#5899FF", "kotlin": "TelegramPrimary / TelegramShieldTor", "contrast_vs_bg_root": "6.20:1 (AA)", "role": "Interactive links, active icons, headings & active Tor shield" },
+    "btn_primary": { "hex": "#1D63DC", "kotlin": "TelegramButtonPrimary / TelegramFab", "contrast_vs_white": "5.43:1 (AA)", "role": "Primary CTA buttons & floating action buttons" },
+    "btn_primary_hover": { "hex": "#174FB3", "kotlin": "TelegramPrimaryPressed", "role": "Pressed / hover state for primary buttons" },
+    "lock_green": { "hex": "#34D399", "kotlin": "TelegramLock", "contrast_vs_bg_root": "8.91:1 (AAA)", "role": "Verified PQC/E2EE lock indicator & active call badge" },
+    "gold_connecting": { "hex": "#F59E0B", "kotlin": "TelegramShieldConnecting", "role": "Tor circuit bootstrapping / warning state" },
+    "burn_orange": { "hex": "#F97316", "kotlin": "BurnTimerAccent", "role": "Ephemeral 1x burn-on-read & self-destruct timers" },
+    "danger": { "hex": "#C92A2A", "kotlin": "TelegramDanger", "contrast_vs_white": "5.46:1 (AA)", "role": "Destructive actions, duress wipe & block indicators" },
+    "text_main": { "hex": "#F4F7FB", "kotlin": "TelegramTextPrimary", "contrast_vs_bg_root": "18.0:1 (AAA)", "role": "Primary message body, titles & contact names" },
+    "text_muted": { "hex": "#94A3B8", "kotlin": "TelegramTextSecondary", "contrast_vs_bg_root": "6.68:1 (AA)", "role": "Subtitles, timestamps & placeholders" },
+    "divider": { "hex": "#1A2230", "kotlin": "TelegramDivider", "role": "1px list & pane dividers" },
+    "border": { "hex": "#243042", "kotlin": "InputBorder", "role": "Form inputs, cards & modal borders" }
+  },
+  "svg_icon_tokens": {
+    "badge_radial_gradient": ["#9333EA", "#581C87", "#2E1065"],
+    "badge_core_gradient": ["#6D28D9", "#3B0764"],
+    "badge_emblem_gradient": ["#FFFFFF", "#EDE9FE"],
+    "badge_dots": "#4C1D95",
+    "mark_linear_gradient": ["#A855F7", "#7C3AED", "#4F46E5"]
+  },
+  "procedural_themes": [
+    { "id": "default", "name": "Onion Mesh", "base_hex": "#0A0E14", "primary_glow_hex": "#2563EB", "secondary_glow_hex": "#10B981" },
+    { "id": "sapphire", "name": "Cobalt Vault", "base_hex": "#091322", "primary_glow_hex": "#3B82F6", "secondary_glow_hex": "#1D4ED8" },
+    { "id": "emerald", "name": "PQC Shield", "base_hex": "#081915", "primary_glow_hex": "#10B981", "secondary_glow_hex": "#059669" },
+    { "id": "cyber_purple", "name": "Tor Night", "base_hex": "#120D20", "primary_glow_hex": "#8B5CF6", "secondary_glow_hex": "#6366F1" },
+    { "id": "slate", "name": "Brushed Slate", "base_hex": "#10161F", "primary_glow_hex": "#475569", "secondary_glow_hex": "#334155" },
+    { "id": "amoled", "name": "Stealth OLED", "base_hex": "#000000", "primary_glow_hex": "#000000", "secondary_glow_hex": "#000000" }
+  ],
+  "deterministic_avatar_palette": [
+    "#BE185D",
+    "#B45309",
+    "#4338CA",
+    "#0F766E",
+    "#0369A1",
+    "#1D4ED8",
+    "#6D28D9"
+  ]
+}

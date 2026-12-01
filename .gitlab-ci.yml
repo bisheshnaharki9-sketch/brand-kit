@@ -1,0 +1,38 @@
+stages:
+  - validate
+  - test
+  - build
+  - security
+  - deploy
+
+default:
+  image:
+    name: python:3.12-slim
+    pull_policy: [if-not-present, always]
+
+validate_assets:
+  stage: validate
+  script:
+    - python3 scripts/validate_kit.py
+
+test_tokens:
+  stage: test
+  script:
+    - python3 -m json.tool tokens/onion-mesh-tokens.json >/dev/null
+
+build_manifest:
+  stage: build
+  script:
+    - ls -lh icons/ android/ tokens/ screenshots/
+
+security_opsec_scan:
+  stage: security
+  script:
+    - python3 scripts/validate_kit.py
+
+deploy_noop:
+  stage: deploy
+  script:
+    - echo "Brand kit static assets verified on main."
+  only:
+    - main
