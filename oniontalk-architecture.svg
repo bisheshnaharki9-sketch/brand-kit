@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <defs>
+    <radialGradient id="ambient" cx="50%" cy="36%" r="48%">
+      <stop offset="0%" stop-color="#19375E" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0A0E14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5899FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#5899FF" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M1,1 L6,4 L1,7" fill="none" stroke="#5899FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <mask id="coreMask">
+      <rect width="256" height="256" fill="white"/>
+      <path d="M128 64C135 98 184 108 184 146C184 172 160 190 128 190C96 190 72 172 72 146C72 108 121 98 128 64Z" stroke="black" stroke-width="13" fill="none"/>
+      <path d="M128 96C132 118 160 124 160 147C160 163 146 174 128 174C110 174 96 163 96 147C96 124 124 118 128 96Z" fill="black"/>
+    </mask>
+  </defs>
+
+  <!-- Obsidian Canvas -->
+  <rect width="1200" height="630" fill="#0A0E14"/>
+  <rect width="1200" height="630" fill="url(#ambient)"/>
+
+  <!-- Subtle Background Constellation Dots -->
+  <g fill="#5899FF" opacity="0.2">
+    <circle cx="110" cy="120" r="1.5"/><circle cx="310" cy="95" r="1.5"/><circle cx="470" cy="112" r="1.5"/>
+    <circle cx="745" cy="105" r="1.5"/><circle cx="910" cy="122" r="1.5"/><circle cx="1095" cy="108" r="1.5"/>
+    <circle cx="130" cy="396" r="1.5"/><circle cx="440" cy="388" r="1.5"/><circle cx="780" cy="392" r="1.5"/>
+  </g>
+
+  <!-- Minimal Top Header -->
+  <g transform="translate(64, 42) scale(0.11)">
+    <path d="M128 24C138 74 212 88 212 146C212 188 176 216 128 216C112 216 98 213 88 208Q66 222 48 222Q62 206 65 188C51 176 44 162 44 146C44 88 118 74 128 24Z" fill="#5899FF" mask="url(#coreMask)"/>
+  </g>
+  <text x="100" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#F4F7FB">OnionTalk</text>
+  <text x="196" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#64748B">/ Technical Architecture</text>
+  <text x="1136" y="62" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#64748B">v1.8.2 · Open Beta</text>
+
+  <!-- 1. SENDER DEVICE (Left) -->
+  <rect x="184" y="150" width="72" height="132" rx="15" fill="#111720" stroke="#243042" stroke-width="2"/>
+  <rect x="208" y="160" width="24" height="3" rx="1.5" fill="#243042"/>
+  <rect x="195" y="180" width="38" height="14" rx="5" fill="#151C26"/>
+  <rect x="207" y="201" width="38" height="14" rx="5" fill="#19375E"/>
+  <rect x="195" y="222" width="30" height="14" rx="5" fill="#151C26"/>
+  <!-- Lock corner badge -->
+  <circle cx="256" cy="264" r="16" fill="#0A0E14" stroke="#5899FF" stroke-width="1.8"/>
+  <rect x="250" y="263" width="12" height="9" rx="2" fill="#5899FF"/>
+  <path d="M252 263V260C252 257.8 253.8 256 256 256C258.2 256 260 257.8 260 260V263" stroke="#F4F7FB" stroke-width="1.6"/>
+
+  <text x="220" y="318" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="17" font-weight="700" fill="#F4F7FB">Sender Device</text>
+  <text x="220" y="340" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" fill="#94A3B8">Zero SIM, phone #, or email · Ed25519 ID</text>
+  <text x="220" y="359" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#64748B">SQLCipher AES-256 · Argon2id · 15s lock</text>
+  <text x="220" y="378" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#5899FF">Tab DOM shred · 45s clipboard wipe · URL scrub</text>
+
+  <!-- FLOW 1: Sender -> Mesh -->
+  <line x1="284" y1="216" x2="316" y2="216" stroke="#243042" stroke-width="1.8"/>
+  <rect x="316" y="201" width="150" height="30" rx="15" fill="#111720" stroke="#243042"/>
+  <text x="391" y="220" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#C8DEFF">ENVELOPE_V3 · PQC</text>
+  <line x1="466" y1="216" x2="500" y2="216" stroke="#5899FF" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="391" y="248" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#64748B">ML-KEM-768 + X25519</text>
+
+  <!-- 2. TOR v3 + RAM RELAY CONSTELLATION (Center) -->
+  <circle cx="600" cy="216" r="104" fill="url(#nodeGlow)"/>
+  <circle cx="600" cy="216" r="86" stroke="#1A2230" stroke-width="1.5"/>
+  <circle cx="600" cy="216" r="56" stroke="#5899FF" stroke-opacity="0.35" stroke-width="1.25" stroke-dasharray="3 5"/>
+
+  <!-- 3-Node Constellation Mesh Triangle -->
+  <polygon points="548,174 652,174 600,268" stroke="#5899FF" stroke-opacity="0.5" stroke-width="1.5" fill="#111720" fill-opacity="0.45"/>
+  <circle cx="548" cy="174" r="5" fill="#0A0E14" stroke="#5899FF" stroke-width="2.2"/>
+  <circle cx="652" cy="174" r="5" fill="#0A0E14" stroke="#5899FF" stroke-width="2.2"/>
+  <circle cx="600" cy="268" r="5" fill="#5899FF"/>
+
+  <!-- Official OnionTalk Mark Inside Constellation -->
+  <g transform="translate(578, 187) scale(0.17)">
+    <path d="M128 24C138 74 212 88 212 146C212 188 176 216 128 216C112 216 98 213 88 208Q66 222 48 222Q62 206 65 188C51 176 44 162 44 146C44 88 118 74 128 24Z" fill="#F4F7FB" mask="url(#coreMask)"/>
+  </g>
+
+  <text x="600" y="318" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="17" font-weight="700" fill="#F4F7FB">Tor v3 + Blind RAM Relays</text>
+  <text x="600" y="340" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" fill="#94A3B8">100% .onion hidden services · ~1.2s warm pool</text>
+  <text x="600" y="359" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#64748B">Rust DashMap (0 disk) · Equi-X PoW · PEX</text>
+  <text x="600" y="378" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#5899FF">GossipSub v1.2 · Purge on ACK / 24h TTL</text>
+
+  <!-- FLOW 2: Mesh -> Recipient -->
+  <line x1="700" y1="216" x2="734" y2="216" stroke="#243042" stroke-width="1.8"/>
+  <rect x="734" y="201" width="150" height="30" rx="15" fill="#111720" stroke="#243042"/>
+  <text x="809" y="220" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#C8DEFF">0 BYTES ON DISK</text>
+  <line x1="884" y1="216" x2="928" y2="216" stroke="#5899FF" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="809" y="248" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#64748B">ChaCha20-Poly1305 AEAD</text>
+
+  <!-- 3. RECIPIENT DEVICE (Right) -->
+  <rect x="944" y="150" width="72" height="132" rx="15" fill="#111720" stroke="#243042" stroke-width="2"/>
+  <rect x="968" y="160" width="24" height="3" rx="1.5" fill="#243042"/>
+  <rect x="955" y="182" width="44" height="16" rx="5" fill="#19375E"/>
+  <rect x="955" y="206" width="48" height="22" rx="6" fill="#151C26"/>
+  <rect x="965" y="213" width="3" height="8" rx="1.5" fill="#5899FF"/>
+  <rect x="972" y="210" width="3" height="14" rx="1.5" fill="#5899FF"/>
+  <rect x="979" y="212" width="3" height="10" rx="1.5" fill="#5899FF"/>
+  <rect x="986" y="214" width="3" height="6" rx="1.5" fill="#5899FF"/>
+  <!-- Shield corner badge -->
+  <circle cx="1016" cy="264" r="16" fill="#0A0E14" stroke="#5899FF" stroke-width="1.8"/>
+  <path d="M1016 256L1023 259V264C1023 268 1020 271 1016 272C1012 271 1009 268 1009 264V259Z" stroke="#F4F7FB" stroke-width="1.6" fill="none"/>
+
+  <text x="980" y="318" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="17" font-weight="700" fill="#F4F7FB">Recipient Device</text>
+  <text x="980" y="340" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" fill="#94A3B8">Zero-text blind OS alerts (VISIBILITY_SECRET)</text>
+  <text x="980" y="359" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#64748B">OnionVoice V1 (&lt;700ms PQC) · FLAG_SECURE</text>
+  <text x="980" y="378" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#5899FF">Bilateral burn · 5-strike DoD duress wipe</text>
+
+  <!-- OPEN TYPOGRAPHIC SPEC SHEET (No heavy boxes) -->
+  <line x1="64" y1="428" x2="1136" y2="428" stroke="#151C26" stroke-width="1.5"/>
+  <line x1="330" y1="452" x2="330" y2="544" stroke="#151C26" stroke-width="1.5"/>
+  <line x1="600" y1="452" x2="600" y2="544" stroke="#151C26" stroke-width="1.5"/>
+  <line x1="870" y1="452" x2="870" y2="544" stroke="#151C26" stroke-width="1.5"/>
+
+  <text x="64" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#5899FF">IDENTITY &amp; VAULT</text>
+  <text x="64" y="490" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="14" font-weight="700" fill="#F4F7FB">Zero-Knowledge IDs</text>
+  <text x="64" y="511" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" fill="#94A3B8">Local Ed25519 keypair + X25519.</text>
+  <text x="64" y="530" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" fill="#64748B">SQLCipher AES-256 + Argon2id KDF.</text>
+
+  <text x="354" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#5899FF">CRYPTOGRAPHIC SUITE</text>
+  <text x="354" y="490" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="14" font-weight="700" fill="#F4F7FB">Hybrid Post-Quantum</text>
+  <text x="354" y="511" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" fill="#94A3B8">Dual X25519 + NIST ML-KEM-768.</text>
+  <text x="354" y="530" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" fill="#64748B">HKDF-SHA256 + ChaCha20-Poly1305.</text>
+
+  <text x="624" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#5899FF">MEDIA &amp; FORENSICS</text>
+  <text x="624" y="490" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="14" font-weight="700" fill="#F4F7FB">In-RAM Sanitization</text>
+  <text x="624" y="511" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" fill="#94A3B8">In-RAM blur + 100% EXIF/GPS strip.</text>
+  <text x="624" y="530" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" fill="#64748B">LSB jitter + SHA-256 verification.</text>
+
+  <text x="894" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#5899FF">ZERO-LEAK RUNTIME</text>
+  <text x="894" y="490" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="14" font-weight="700" fill="#F4F7FB">Hardened Isolation</text>
+  <text x="894" y="511" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" fill="#94A3B8">Local Docker UI (127.0.0.1:8420).</text>
+  <text x="894" y="530" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" fill="#64748B">Zero Google FCM or cloud backups.</text>
+
+  <!-- Minimal Bottom Bar -->
+  <line x1="64" y1="566" x2="1136" y2="566" stroke="#111720" stroke-width="1"/>
+  <text x="64" y="594" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#64748B">github.com/onion-talk/brand-kit</text>
+  <text x="1136" y="594" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600" fill="#5899FF">oniontalk.co</text>
+</svg>
